@@ -1,4 +1,5 @@
-﻿{% extends 'base.html' %}
+﻿
+{% extends 'base.html' %}
 {% load static %}
 
 {% block extra_css %}
@@ -6,55 +7,94 @@
 {% endblock %}
 
 {% block content %}
+
 <div class="cinema-wrapper">
+
     <!-- Filter & Search Section -->
     <section class="filter-section">
+
         <form method="get" action="{% url 'movie_list' %}" class="filter-form">
-            
-        <!-- Search Input -->
-            <div class="filter-group search-group">
-                <label for="movie-search">Search</label>
 
-                <div class="search-wrapper">
-                    <input
-                        type="text"
-                        id="movie-search"
-                        name="q"
-                        value="{{ request.GET.q|default:'' }}"
-                        placeholder="Search title, director, or genre..."
-                    >
+            <!-- Search, Genre and Release Year -->
+            <div class="filter-inputs-row">
 
-                    <span class="search-icon">🔍</span>
+                <!-- Search Input -->
+                <div class="filter-group search-group">
+                    <label for="movie-search">Search</label>
+
+                    <div class="search-wrapper">
+                        <input
+                            type="text"
+                            id="movie-search"
+                            name="q"
+                            value="{{ request.GET.q|default:'' }}"
+                            placeholder="Search title, director, or genre..."
+                        >
+
+                        <span class="search-icon">🔍</span>
+                    </div>
                 </div>
-            </div>
+
                 <!-- Genre Select -->
                 <div class="filter-group">
                     <label for="genre-select">Genre</label>
+
                     <select id="genre-select" name="genre">
                         <option value="">All Genres</option>
+
                         {% for genre in genres %}
-                            <option value="{{ genre }}" {% if request.GET.genre == genre %}selected{% endif %}>{{ genre }}</option>
+                            <option
+                                value="{{ genre }}"
+                                {% if request.GET.genre == genre %}selected{% endif %}
+                            >
+                                {{ genre }}
+                            </option>
                         {% endfor %}
+
                     </select>
                 </div>
 
-                <!-- Release Year Input -->
+                <!-- Release Year -->
                 <div class="filter-group">
                     <label for="year-input">Release Year</label>
-                    <input type="number" id="year-input" name="year" value="{{ request.GET.year|default:'' }}" placeholder="e.g. 2014">
+
+                    <input
+                        type="number"
+                        id="year-input"
+                        name="year"
+                        value="{{ request.GET.year|default:'' }}"
+                        placeholder="e.g. 2014"
+                    >
                 </div>
+
             </div>
 
-            <!-- Action Buttons & Sort Row -->
+            <!-- Action Buttons & Sort -->
             <div class="filter-actions-row">
+
+                <!-- Left Actions -->
                 <div class="left-actions">
-                    <button type="submit" class="btn-search">SEARCH</button>
-                    <a href="{% url 'movie_list' %}" class="btn-clear">✕ Clear Filters</a>
+
+                    <button type="submit" class="btn-search">
+                        SEARCH
+                    </button>
+
+                    <a href="{% url 'movie_list' %}" class="btn-clear">
+                        ✕ Clear Filters
+                    </a>
+
                 </div>
 
+                <!-- Right Actions -->
                 <div class="right-actions">
+
                     <label for="sort-select">Sort By</label>
-                    <select id="sort-select" name="sort" onchange="this.form.submit()">
+
+                    <select
+                        id="sort-select"
+                        name="sort"
+                        onchange="this.form.submit()"
+                    >
 
                         <option value="title"
                             {% if selected_sort == 'title' %}selected{% endif %}>
@@ -72,62 +112,111 @@
                         </option>
 
                     </select>
+
                 </div>
+
             </div>
+
         </form>
 
+        <!-- Results Count -->
         <div class="results-meta">
             <span>
-                <strong>{{ movies.paginator.count }}</strong> results found
+                <strong>{{ movies.paginator.count }}</strong>
+                results found
             </span>
         </div>
+
     </section>
+
 
     <!-- Movie Poster Grid -->
     <section class="movie-grid">
+
         {% for movie in movies %}
-        <a href="{% url 'movie_detail' movie.pk %}" class="movie-card">
-            <div class="poster-container">
-                {% if movie.poster_url %}
-                    <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" loading="lazy">
-                {% else %}
-                    <div class="no-poster">No Image</div>
-                {% endif %}
-            </div>
-            <div class="movie-info">
-                <h3 class="movie-title">{{ movie.title }} <span class="movie-year">({{ movie.release_year }})</span></h3>
-            </div>
-        </a>
+
+            <a href="{% url 'movie_detail' movie.pk %}" class="movie-card">
+
+                <div class="poster-container">
+
+                    {% if movie.poster_url %}
+
+                        <img
+                            src="{{ movie.poster_url }}"
+                            alt="{{ movie.title }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <div class="no-poster">
+                            No Image
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="movie-info">
+
+                    <h3 class="movie-title">
+                        {{ movie.title }}
+
+                        <span class="movie-year">
+                            ({{ movie.release_year }})
+                        </span>
+                    </h3>
+
+                </div>
+
+            </a>
+
         {% empty %}
-        <div class="empty-state">
-            <p>No movies found matching your criteria.</p>
-        </div>
+
+            <div class="empty-state">
+                <p>No movies found matching your criteria.</p>
+            </div>
+
         {% endfor %}
+
     </section>
+
 
     <!-- Pagination -->
     {% if movies.has_other_pages %}
-    <div class="pagination-bar">
 
-        {% if movies.has_previous %}
-            <a href="?page={{ movies.previous_page_number }}&q={{ request.GET.q|urlencode }}&genre={{ request.GET.genre|urlencode }}&year={{ request.GET.year|urlencode }}&sort={{ request.GET.sort|urlencode }}"
-            class="page-btn">
-                ← Previous
-            </a>
-        {% endif %}
+        <div class="pagination-bar">
 
-        <span class="page-indicator">
-            Page {{ movies.number }} of {{ movies.paginator.num_pages }}
-        </span>
+            {% if movies.has_previous %}
 
-        {% if movies.has_next %}
-            <a href="?page={{ movies.next_page_number }}&q={{ request.GET.q|urlencode }}&genre={{ request.GET.genre|urlencode }}&year={{ request.GET.year|urlencode }}&sort={{ request.GET.sort|urlencode }}"
-            class="page-btn">
-                Next →
-            </a>
-        {% endif %}
+                <a
+                    href="?page={{ movies.previous_page_number }}&q={{ request.GET.q|urlencode }}&genre={{ request.GET.genre|urlencode }}&year={{ request.GET.year|urlencode }}&sort={{ request.GET.sort|urlencode }}"
+                    class="page-btn"
+                >
+                    ← Previous
+                </a>
 
-    </div>
+            {% endif %}
+
+            <span class="page-indicator">
+                Page {{ movies.number }} of {{ movies.paginator.num_pages }}
+            </span>
+
+            {% if movies.has_next %}
+
+                <a
+                    href="?page={{ movies.next_page_number }}&q={{ request.GET.q|urlencode }}&genre={{ request.GET.genre|urlencode }}&year={{ request.GET.year|urlencode }}&sort={{ request.GET.sort|urlencode }}"
+                    class="page-btn"
+                >
+                    Next →
+                </a>
+
+            {% endif %}
+
+        </div>
+
     {% endif %}
+
 </div>
+
 {% endblock %}
