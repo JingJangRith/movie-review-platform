@@ -60,21 +60,41 @@ body {
     gap: 16px;
 }
 
-.btn-search {
-    background-color: #1d4ed8;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 22px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
+
+/* Search Wrapper */
+.search-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
 }
 
-.btn-search:hover {
-    background-color: #2563eb;
+/* Search Input */
+.search-wrapper input {
+    display: block;
+    width: 100%;
+    height: 60px;
+    padding: 15px 55px 15px 20px;
+    box-sizing: border-box;
+
+    background: #fce7f3;
+    border: 1px solid #ec4899;
+    border-radius: 10px;
+
+    color: #333;
+    font-size: 20px;
+    outline: none;
+}
+
+/* Search Icon - Right Side */
+.search-wrapper .search-icon {
+    position: absolute;
+    right: 18px;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 2;
 }
 
 .btn-clear {
@@ -251,4 +271,176 @@ body {
     font-size: 0.9rem;
     color: #831843;
     pointer-events: none;
+}
+
+/* =================================
+   SEARCH & FILTER LAYOUT
+================================= */
+
+.filter-inputs-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(220px, 1fr)
+        minmax(180px, 0.8fr);
+    gap: 24px;
+    width: 100%;
+    margin-bottom: 25px;
+    align-items: end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.filter-group label {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f3f4f6;
+}
+
+/* =================================
+   SEARCH INPUT
+================================= */
+
+.search-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.search-wrapper input[name="q"] {
+    display: block;
+    width: 100%;
+    height: 60px;
+    padding: 12px 60px 12px 20px;
+
+    box-sizing: border-box;
+
+    background-color: #fce7f3 !important;
+    color: #831843 !important;
+
+    border: 1px solid #f472b6;
+    border-radius: 10px;
+
+    font-size: 20px;
+    outline: none;
+}
+
+.search-wrapper input[name="q"]::placeholder {
+    color: #888;
+    opacity: 1;
+}
+
+.search-wrapper input[name="q"]:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+/* Search Icon on RIGHT */
+.search-wrapper .search-icon {
+    position: absolute;
+
+    right: 18px;
+    left: auto;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 23px;
+    cursor: default;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* =================================
+   GENRE & RELEASE YEAR
+================================= */
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    height: 60px;
+    box-sizing: border-box;
+
+    background-color: #fce7f3 !important;
+    color: #831843 !important;
+
+    border: 1px solid #f472b6;
+    border-radius: 10px;
+
+    padding: 12px 18px;
+    font-size: 18px;
+    outline: none;
+}
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.filter-actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.left-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.btn-clear {
+    font-size: 18px;
+}
+
+.right-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    .filter-inputs-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .filter-actions-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .right-actions {
+        width: 100%;
+    }
+
+    .right-actions select {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .cinema-wrapper {
+        padding: 20px 15px 40px;
+    }
+
+    .left-actions {
+        flex-wrap: wrap;
+    }
+
+    .search-wrapper input[name="q"] {
+        font-size: 16px;
+    }
 }
